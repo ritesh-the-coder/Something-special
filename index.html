@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Something Special ✨</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at bottom,#0b1026,#050714);
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+  color:white;
+}
+
+/* ⭐ STAR BACKGROUND */
+.stars{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:transparent;
+  box-shadow:
+    40px 80px white,
+    120px 300px white,
+    260px 150px white,
+    420px 500px white,
+    700px 200px white,
+    900px 420px white,
+    1100px 100px white;
+  animation:twinkle 4s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:0.3;}
+  to{opacity:0.9;}
+}
+
+/* 💓 CARD */
+.card{
+  position:relative;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  padding:38px;
+  border-radius:32px;
+  width:440px;
+  text-align:center;
+  box-shadow:0 0 45px rgba(255,105,180,0.45);
+  animation:heartbeat 3s infinite;
+  z-index:2;
+}
+@keyframes heartbeat{
+  0%{transform:scale(1);}
+  20%{transform:scale(1.02);}
+  40%{transform:scale(0.99);}
+  60%{transform:scale(1.03);}
+  100%{transform:scale(1);}
+}
+
+h2{
+  color:#ff7eb3;
+}
+
+p{
+  line-height:2;
+  font-size:16px;
+  animation:fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(15px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+button{
+  margin:12px;
+  padding:12px 28px;
+  border:none;
+  border-radius:24px;
+  background:linear-gradient(135deg,#ff7eb3,#ff4d6d);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px rgba(255,77,109,0.7);
+}
+
+.name{
+  font-size:30px;
+  font-weight:bold;
+  letter-spacing:4px;
+  color:#ff7eb3;
+  animation:reveal 1.4s ease;
+}
+@keyframes reveal{
+  from{opacity:0;letter-spacing:16px;}
+  to{opacity:1;letter-spacing:4px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- 💓 HEARTBEAT SOUND -->
+<audio id="beat" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2021/09/06/audio_8b03a0e5a2.mp3?filename=heartbeat-ambient-6007.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="box">
+  <h2>Hey Palchin ✨</h2>
+  <p>
+    This isn’t random 🌌<br>
+    Just choose what feels right 😌
+  </p>
+  <button onclick="level1('curious')">Curious mood 👀</button>
+  <button onclick="level1('calm')">Calm mood 🌷</button>
+</div>
+
+<script>
+const box = document.getElementById("box");
+const beat = document.getElementById("beat");
+let started = false;
+
+function startSound(){
+  if(!started){
+    beat.volume = 0.25;
+    beat.play().catch(()=>{});
+    started = true;
+  }
+}
+
+function vibrate(){
+  if(navigator.vibrate){
+    navigator.vibrate(60);
+  }
+}
+
+function level1(choice){
+  startSound();
+  vibrate();
+
+  if(choice==='curious'){
+    box.innerHTML = `
+      <h2>Curiosity has depth 🌙</h2>
+      <p>
+        Some people are curious in a soft way,<br>
+        some in a deep, thoughtful way ✨<br><br>
+        Which one feels more like you?
+      </p>
+      <button onclick="ending('soft')">Soft curiosity 🌸</button>
+      <button onclick="ending('deep')">Deep curiosity 🌌</button>
+    `;
+  } else {
+    box.innerHTML = `
+      <h2>Calm feels safe 🌷</h2>
+      <p>
+        Calm isn’t just silence.<br>
+        It’s a feeling of ease ✨<br><br>
+        Pick what feels closer.
+      </p>
+      <button onclick="ending('peace')">Peaceful calm ☁️</button>
+      <button onclick="ending('comfort')">Comfort calm 💫</button>
+    `;
+  }
+}
+
+function ending(type){
+  startSound();
+  vibrate();
+
+  if(type==='soft'){
+    box.innerHTML = `
+      <div class="name">PALCHIN 💗</div>
+      <p>
+        Some people carry a softness with them 🌸<br><br>
+        Conversations feel lighter,
+        moments feel gentle,
+        and silence never feels awkward ✨<br><br>
+        It’s not something you force —
+        it’s just who you are.
+      </p>`;
+  }
+
+  if(type==='deep'){
+    secretEnding();
+  }
+
+  if(type==='peace'){
+    box.innerHTML = `
+      <div class="name">PALCHIN 💗</div>
+      <p>
+        Peace isn’t about being alone ☁️<br><br>
+        It’s about feeling steady,
+        where time slows down
+        and nothing feels heavy 🌙<br><br>
+        That kind of calm stays with you.
+      </p>`;
+  }
+
+  if(type==='comfort'){
+    box.innerHTML = `
+      <div class="name">PALCHIN 💗</div>
+      <p>
+        Comfort is rare 💫<br><br>
+        It’s when you don’t need to explain moods,
+        hide thoughts,
+        or pretend to be okay ✨<br><br>
+        Just existing feels enough.
+      </p>`;
+  }
+}
+
+/* 🔒 SECRET ENDING */
+function secretEnding(){
+  vibrate();
+  setTimeout(()=>vibrate(),120);
+
+  box.innerHTML = `
+    <div class="name">PALCHIN 💗</div>
+    <p>
+      Some connections don’t arrive loudly 🌌<br><br>
+      They grow quietly,
+      feel familiar without effort,
+      and stay even when nothing is said 🌙<br><br>
+      This path isn’t for everyone —
+      only for those who choose depth ✨👉👈
+    </p>`
